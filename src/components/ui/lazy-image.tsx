@@ -1,8 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
+import { ImageProps } from 'next/image'
 import React, { useEffect } from 'react'
-import { Image, ImageExtended, ThumbnailImageProps } from 'react-grid-gallery'
 
-interface LazyImageProps extends ThumbnailImageProps<ImageExtended<Image>> {}
+interface LazyImageProps extends ImageProps {}
 
 export default function LazyImage(
   props: LazyImageProps
@@ -38,7 +38,5 @@ export default function LazyImage(
     <div style={{ height: props.height }} ref={imageRef}  />
   )
 
-  return (
-    <img {...props.imageProps} alt={props.imageProps.alt || ""} title="" />
-  )
+  return <img {...props} src={props.src as string} alt={props.alt as string} />
 }
